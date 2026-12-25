@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grok BotにAmazonの返金・交換の交渉を任せたら、かなり楽だった</title>
+  <meta name="robots" content="noindex,nofollow">
+<style>
+    :root {
+      --bg: #f4efe6;
+      --bg-accent: #efe6d6;
+      --paper: #fffcf7;
+      --ink: #1c1915;
+      --ink-soft: #5c564c;
+      --line: #e4d9c6;
+      --accent: #0f5f5b;
+      --accent-soft: #e6f3f1;
+      --warn: #8a4b16;
+      --warn-bg: #f8efe4;
+      --ok: #1d5a32;
+      --ok-bg: #e8f4eb;
+      --badge: #9a3412;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(28,25,21,.04), 0 12px 32px rgba(28,25,21,.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #efe3cf 0%, transparent 55%),
+        var(--bg);
+      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+        system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16.5px;
+      line-height: 1.8;
+      letter-spacing: 0.01em;
+    }
+    .wrap {
+      width: min(860px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 80px;
+    }
+    header.hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 36px 36px 32px;
+      margin-bottom: 40px;
+    }
+    .kicker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 0 0 16px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fde8dc;
+      color: var(--badge);
+      border: 1px solid #f3c9b0;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+    h1 {
+      font-size: clamp(1.6rem, 3.4vw, 2.15rem);
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+      font-weight: 800;
+    }
+    .subhead {
+      margin: 0 0 16px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+    .lede {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #2b2722;
+    }
+    .key-points {
+      margin: 20px 0 0;
+      padding: 14px 18px 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+    }
+    .key-points .label {
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .key-points ul {
+      margin: 0;
+      padding-left: 1.2em;
+    }
+    .key-points li {
+      margin: 0.12em 0;
+      font-size: 0.95rem;
+    }
+    nav.toc {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+    nav.toc a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section { margin: 0 0 48px; }
+    h2 {
+      font-size: 1.35rem;
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+    }
+    .sec-lead {
+      color: var(--ink-soft);
+      margin: 0 0 20px;
+      font-size: 0.95rem;
+    }
+    h3 {
+      font-size: 1.02rem;
+      margin: 28px 0 12px;
+    }
+    p { margin: 0 0 1em; }
+    a { color: var(--accent); }
+    .timeline {
+      list-style: none;
+      margin: 0 0 20px;
+      padding: 0 0 0 4px;
+      border-left: 2px solid var(--line);
+    }
+    .timeline > li {
+      position: relative;
+      margin: 0;
+      padding: 0 0 22px 28px;
+    }
+    .timeline > li:last-child { padding-bottom: 0; }
+    .timeline > li::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--bg);
+    }
+    .timeline article {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px 16px;
+    }
+    .timeline article h3 { margin: 0 0 8px; }
+    .timeline article p:last-child { margin-bottom: 0; }
+    .when {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin: 0 0 6px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 700px) {
+      .grid.two { grid-template-columns: 1fr 1fr; }
+    }
+    article.card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 18px 14px;
+    }
+    article.card h3 { margin: 0 0 8px; }
+    article.card p:last-child, article.card ul:last-child { margin-bottom: 0; }
+    ul, ol { margin: 0 0 1em; padding-left: 1.25em; }
+    li { margin: 0.25em 0; }
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+    }
+    .steps li {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px 16px 58px;
+      margin: 0 0 10px;
+      position: relative;
+    }
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .unverified {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--warn);
+      background: var(--warn-bg);
+      border-radius: 999px;
+      padding: 1px 8px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .ok-list li::marker { color: var(--ok); }
+    .pitfall {
+      background: var(--warn-bg);
+      border: 1px solid #efd3b3;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin: 0 0 10px;
+    }
+    .pitfall h3 {
+      margin: 0 0 6px;
+      color: var(--warn);
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+    code {
+      font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--bg-accent);
+      padding: 0.1em 0.4em;
+      border-radius: 6px;
+    }
+    @media (max-width: 600px) {
+      header.hero { padding: 24px 20px; }
+      .wrap { width: min(860px, calc(100% - 20px)); padding-top: 20px; }
+    }
+
+    .prep-blocks {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 0 0 8px;
+    }
+    @media (min-width: 700px) {
+      .prep-blocks { grid-template-columns: 1fr 1fr; }
+    }
+    .prep-blocks article {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 18px 14px;
+    }
+    .prep-blocks article.before {
+      border-top: 3px solid var(--accent);
+    }
+    .prep-blocks article.after {
+      border-top: 3px solid #8a4b16;
+    }
+    .prep-blocks h3 { margin: 0 0 10px; }
+    .prep-blocks p:last-child, .prep-blocks ul:last-child { margin-bottom: 0; }
+    .label-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .before .label-pill { background: var(--accent-soft); color: var(--accent); }
+    .after .label-pill { background: var(--warn-bg); color: var(--warn); }
+
+
+    figure.diagram {
+      margin: 8px 0 28px;
+      padding: 0;
+    }
+    figure.diagram svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    figure.diagram svg text {
+      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+        system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    figure.diagram figcaption {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    .recommend {
+      background: var(--accent-soft);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin: 16px 0 0;
+    }
+    .recommend h3 {
+      margin: 0 0 6px;
+      color: var(--accent);
+    }
+    .recommend p:last-child { margin-bottom: 0; }
+    @media print {
+      body { background: #fff; }
+      header.hero, article.card, .steps li, .pitfall, .timeline article, figure.diagram, .recommend, .key-points {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+    .table-wrap { overflow-x: auto; margin: 12px 0 16px; }
+    table.compare { width: 100%; border-collapse: collapse; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); font-size: 14px; line-height: 1.6; }
+    table.compare th, table.compare td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    table.compare thead th { background: var(--accent-soft); color: var(--accent); font-weight: 700; white-space: nowrap; }
+    table.compare tbody th { white-space: nowrap; font-weight: 700; }
+    table.compare tbody tr:first-child { background: var(--ok-bg); }
+    table.compare tbody tr:last-child th, table.compare tbody tr:last-child td { border-bottom: none; }
+  </style>
+
+  <style>
+    .status { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+    .status.ok { color: var(--ok); background: var(--ok-bg); }
+    .status.ng { color: var(--warn); background: var(--warn-bg); }
+    table.compare td.nowrap { white-space: nowrap; }
+    .refs { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 10px; }
+    .refs a.ref {
+      display: block; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 14px 18px; text-decoration: none; color: var(--ink);
+    }
+    .refs a.ref:hover { border-color: var(--accent); }
+    .refs .ref-title { display: block; font-weight: 700; color: var(--accent); line-height: 1.5; }
+    .refs .ref-meta { display: block; font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+    .refs .ref-note { display: block; font-size: 14px; color: #2b2722; margin-top: 4px; }
+    blockquote.said { margin: 0 0 1em; padding: 8px 16px; border-left: 3px solid var(--line); color: var(--ink-soft); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="kicker">
+        <span class="badge">1DAY 1OUTPUT 参考資料</span>
+        <span class="meta">2026年12月25日</span>
+      </div>
+      <h1>Grok BotにAmazonの返金・交換の交渉を任せたら、かなり楽だった</h1>
+      <p class="lede">返品期間を過ぎた不具合品の問い合わせを、Grok Bot に通話で頼んで進めた記録。注文の特定、過去のやり取りの確認、Amazon のカスタマーサービスとのチャットでの交渉、返事の見張りは Grok Bot が進めた。本人がしたのは、商品と症状を伝えることと、送ってよいかの確認。結果一覧、うまくいった3件、断られた例、自分と Grok Bot の分担、注意点、参考記事の順にまとめた。</p>
+      <aside class="key-points" aria-labelledby="keypoints-label">
+        <p class="label" id="keypoints-label">要点</p>
+        <ul>
+          <li>12月14日、通話で頼んだだけで、Grok BotがAmazonのカスタマーサービスのチャットで不具合のある3商品の交渉をした。3件とも返品期間は過ぎていたが、1件は返品なしの全額返金、1件は着払い返送での全額返金、1件は無料交換になった。</li>
+          <li>返金の対象になったのは、モバイルバッテリーの3,890円と車載充電器の2,464円で、合わせて6,354円。</li>
+          <li>こちらがしたのは、商品と症状を伝えて、送ってよいか確認することだけ。注文の特定、過去のやり取りの確認、チャットでの交渉、返事の見張りはGrok Botが受け持った。</li>
+          <li>うまくいかなかった例もある。1年以上前に買ったUSB-Cケーブルは、出品者が一度は返品・返金に応じると言いながら、あとで断ってきた。</li>
+        </ul>
+      </aside>
+      <nav class="toc" aria-label="目次">
+        <a href="#results">結果一覧</a>
+        <a href="#three">3件の結果</a>
+        <a href="#seller">出品者との交渉</a>
+        <a href="#maker">メーカーへの問い合わせ</a>
+        <a href="#roles">分担</a>
+        <a href="#lessons">分かったこと</a>
+        <a href="#notes">注意点</a>
+        <a href="#refs">参考</a>
+      </nav>
+    </header>
+
+    <section id="results">
+      <h2>1. 結果一覧</h2>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead><tr><th>日付</th><th>相手</th><th>商品</th><th>結果</th></tr></thead>
+          <tbody>
+            <tr><td class="nowrap">12/14</td><td>Amazonカスタマーサービス</td><td>EcoFlowのモバイルバッテリー（3,890円）</td><td><span class="status ok">成功</span> 特例で全額返金、返品不要</td></tr>
+            <tr><td class="nowrap">12/14</td><td>Amazonカスタマーサービス</td><td>JOYROOMの車載充電器（2,464円）</td><td><span class="status ok">成功</span> 着払い返送で全額返金</td></tr>
+            <tr><td class="nowrap">12/14</td><td>Amazonカスタマーサービス</td><td>TapoのスマートLED電球（2個パック）</td><td><span class="status ok">成功</span> 特別対応で無料交換</td></tr>
+            <tr><td class="nowrap">12/14〜12/18</td><td>出品者 Duttek</td><td>USB-Cケーブル（2025年3月購入）</td><td><span class="status ng">不成立</span> いったん返金対応と言われたが、最後は断られた</td></tr>
+            <tr><td class="nowrap">12/10〜12/14</td><td>CIO（メーカー）</td><td>Makuakeで買ったWEARHACK2</td><td><span class="status ng">不成立</span> 保証期間外で対応不可</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="three">
+      <h2>2. 12月14日の夕方、3件の結果がそろった</h2>
+      <article class="card" style="margin-bottom:12px;">
+        <p class="when">EcoFlowのモバイルバッテリー</p>
+        <p>満充電ならスマホを充電できるのに、残量が18%くらいまで減ると充電できなくなっていた。10月19日に買ったもので、返品期間は11月24日に終わっていた。最初はメーカーのサポート宛てのメール下書きを作ってもらったが、Amazonの注文ページから問い合わせる方針に切り替えた。注文ページには返品ボタンがなく、出品者に直接メッセージを書ける欄もなかったので、Amazonカスタマーサービスのライブチャットにつないだ。結果は特例での全額返金で、返品も不要だった。翌日の12月15日には、Amazonから返金のお知らせが届いた。</p>
+      </article>
+      <article class="card" style="margin-bottom:12px;">
+        <p class="when">JOYROOMの車載充電器</p>
+        <p>ケーブルの片側がときどき充電されない症状だった。返品の受付期間は8月9日で終わっていたが、着払いで返せば2,464円を全額返金してもらえることになった。</p>
+      </article>
+      <article class="card" style="margin-bottom:12px;">
+        <p class="when">TapoのスマートLED電球</p>
+        <p>点灯はするのにWi-Fiにつながらなくなっていた。同じものを他にも買っていて、そちらは普通につながったので、この1個の不具合だと考えていた。Amazonは最初、返品期間が過ぎているので返金はできないと答えたが、最終的には2個パックごと無料で交換してくれることになった。追加料金はなく、返送の手数料もAmazonが持った。</p>
+      </article>
+      <p>JOYROOMの依頼は18時21分、Tapoの依頼は18時23分で、Tapoの交換が決まったという報告は18時42分に来た。EcoFlowの件も、この日の夕方のうちに結果が出ている。</p>
+    </section>
+
+    <section id="seller">
+      <h2>3. 出品者との交渉は、最後に断られた</h2>
+      <p>Duttekの13cm USB-Cケーブルは、2025年3月に買ったもので、去年の秋に一度不具合で交換してもらっていた。その交換品もまた充電の調子が悪くなったので、前回のやり取りの続きとして出品者にメッセージを送ってもらった。12月15日に「もう交換を行う権限を持っていません。もちろん、返品と返金には対応しております」と返事が来たので、「下書きじゃなくて、もうその方向でやり取りしておいて」と任せた。</p>
+      <p>ところが12月18日、出品者はまず「Amazonの注文ページから手続きしてください」と返してきた。注文ページには返品ボタンが出ていなかったので、Grok Botは手続きできないことを伝えて別の方法を聞いた。その返事が「返品・返金が不可能となりました」だった。「保証期間内なのに？」と聞くと、Grok Botは商品ページを確認し、Amazon上には保証期間の記載がなく、根拠にできそうなのは15日の「返品と返金には対応しております」という発言くらいだと答えた。</p>
+    </section>
+
+    <section id="maker">
+      <h2>4. メーカーにも問い合わせてみた</h2>
+      <p>12月10日には、Makuakeで買ったCIOのWEARHACK2の不具合を、問い合わせフォームから送ってもらった。12月14日に来た返事は、保証期間が過ぎているので対応は難しいというものだった。</p>
+    </section>
+
+    <section id="roles">
+      <h2>5. 自分とGrok Botの分担</h2>
+      <div class="prep-blocks">
+        <article class="after">
+          <span class="label-pill">自分がしたこと</span>
+          <ul>
+            <li>通話やチャットで、商品と症状を伝える</li>
+            <li>下書きや送信の確認に「送って」「その方向でやり取りしておいて」と答える</li>
+            <li>返品する商品を、届いた案内どおりに送り返す</li>
+          </ul>
+        </article>
+        <article class="before">
+          <span class="label-pill">Grok Botがしたこと</span>
+          <ul>
+            <li>注文メールや注文履歴から、対象の注文を特定する</li>
+            <li>返品期間が過ぎているか、過去に交換した履歴があるかを確かめる</li>
+            <li>Amazonのライブチャットや出品者へのメッセージで交渉する</li>
+            <li>返事が来たらメールやメッセージを読み、結果と次にやることをまとめる</li>
+            <li>出品者からの返事を見張る</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="lessons">
+      <h2>6. やってみて分かったこと</h2>
+      <ul>
+        <li>返品期間を過ぎていても、不具合なら特例で対応してもらえることがある。</li>
+        <li>通話で頼めるので、画面を開かずに依頼を始められる。</li>
+        <li>外部に送る前には確認を求めてくる。今回も、ライブチャットにつなぐ前やDuttekへ送る前に確認があった。</li>
+        <li>相手の返事は数日後に来ることもある。見張りを任せておけば、自分で確かめに行かなくていい。</li>
+        <li>頼んでも通らないことはある。保証期間を過ぎたものや、出品者の判断で断られるものもあった。</li>
+      </ul>
+    </section>
+
+    <section id="notes">
+      <h2>7. 注意点</h2>
+      <ul>
+        <li>返品・返送には期限がある。Tapoの電球は、12月21日までに返送しないと商品代金を請求されると案内されていた。</li>
+        <li>Amazon、出品者、メーカーのどこに連絡するかで、進め方が変わる。Duttekのケーブルは、Amazonのチャットではなく出品者とのメッセージで進めた。</li>
+        <li>JOYROOMとTapoの返送が済んだかどうかは、Grok Botの履歴では確認できていない。</li>
+      </ul>
+    </section>
+
+    <section id="refs">
+      <h2>8. 参考</h2>
+      <ul class="refs">
+        <li><a class="ref" href="https://qiita.com/s-katsumata/items/e1641ff520827a8c4728" target="_blank" rel="noopener"><span class="ref-title">AIエージェントから届く「◯◯できない」系の問い合わせに時間を削られる問題と対策</span><span class="ref-meta">Qiita・2026年9月</span><span class="ref-note">MetaのMuse登場後にAIエージェント経由の問い合わせが実際に届いた、事業者側のレポート。</span></a></li>
+        <li><a class="ref" href="https://www.eesel.ai/ja/blog/ai-agents-kokyaku-support" target="_blank" rel="noopener"><span class="ref-title">AIエージェント向けのAIカスタマーサポート：サポートチームのための2026年実践ガイド</span><span class="ref-meta">eesel AI・2026年11月</span><span class="ref-note">顧客のAIエージェントが返金や解約を頼んでくる前提で、サポート側の対応をまとめたガイド。</span></a></li>
+        <li><a class="ref" href="https://aidejima.doilll.com/news/20261018-ai-agents-impossible-train-refund/" target="_blank" rel="noopener"><span class="ref-title">期限切れの払い戻しをClaudeやGrokに任せたら、議員事務所に50通・家族の病気を口実に</span><span class="ref-meta">AIデジマ・2026年10月</span><span class="ref-note">個人のAIに払い戻しの交渉を任せた実験の紹介記事。</span></a></li>
+        <li><a class="ref" href="https://www.geekwire.com/2026/amazon-blocks-metas-muse-ai-assistant-in-new-standoff-over-agentic-shopping/" target="_blank" rel="noopener"><span class="ref-title">Amazon blocks Meta's Muse AI assistant in new standoff over agentic shopping</span><span class="ref-meta">GeekWire・2026年9月</span><span class="ref-note">AmazonがMetaのAIアシスタントMuseのアクセスをブロックしたというニュース。</span></a></li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>実例の出典は、Grok Bot との通話・チャットの記録。記述は出典で確認できた範囲に限る。</p>
+      <p>注文番号、メールアドレス、住所、電話番号、カード情報は載せていない。</p>
+    </footer>
+  </div>
+</body>
+</html>
